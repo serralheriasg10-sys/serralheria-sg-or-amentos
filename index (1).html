@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111214">
+<title>Serralheria SG | Central de Orçamentos</title>
+<style>
+:root{--bg:#101113;--panel:#191b1f;--panel2:#202329;--line:#34383f;--gold:#d7ad55;--gold2:#f0cf83;--text:#f4f4f2;--muted:#a7a9ad;--green:#43c58a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#3b3020 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{padding:24px clamp(16px,4vw,54px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#101113eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:20px;letter-spacing:-2px}.brand b{display:block;letter-spacing:2px;font-size:17px}.brand small{color:var(--muted);letter-spacing:2px;font-size:10px}
+header .tag{color:var(--gold2);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+main{max-width:1250px;margin:auto;padding:28px clamp(14px,3vw,34px) 70px}
+.hero{padding:30px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:11px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:8px 0}.hero p{color:var(--muted);max-width:660px;margin:0}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 15px;border-radius:10px;font-weight:700;cursor:pointer}.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn.gold{background:linear-gradient(135deg,#f0cf83,#bd8b35);border:0;color:#17130c}.btn.whatsapp{background:#123d2d;border-color:#276b50;color:#b6f3d4}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.8fr);gap:18px;align-items:start}.panel{background:linear-gradient(145deg,#1b1d21,#151619);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px #0003}.panel h2{font-size:17px;margin:0 0 15px}.panel h3{font-size:13px;color:var(--gold2);margin:20px 0 10px;text-transform:uppercase;letter-spacing:1px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:600}.field input,.field textarea,.field select{width:100%;background:#101215;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);font:inherit;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}textarea{min-height:76px;resize:vertical}
+.search{margin:8px 0 12px}.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:330px;overflow:auto;padding-right:4px}.choice{display:flex;align-items:flex-start;gap:9px;background:#111317;border:1px solid #30343a;border-radius:9px;padding:10px;font-size:13px;cursor:pointer}.choice:has(input:checked){border-color:var(--gold);background:#292319}.choice input{accent-color:var(--gold);margin-top:3px}
+.selected{display:flex;flex-direction:column;gap:8px}.item{display:grid;grid-template-columns:1fr 115px 30px;gap:8px;align-items:center;background:#111317;border:1px solid var(--line);padding:9px;border-radius:9px}.item span{font-size:13px}.item input{width:100%;background:#202329;color:white;border:1px solid #3a3e45;border-radius:7px;padding:9px}.remove{background:transparent;border:0;color:#ed8b8b;font-size:20px;cursor:pointer}
+.summary{position:sticky;top:105px}.total{font-size:32px;color:var(--gold2);font-weight:850;letter-spacing:-1px}.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #30343a;color:var(--muted);font-size:13px}.line strong{color:var(--text)}.included{display:flex;align-items:center;gap:8px;color:#b9e9ce;font-size:12px;margin-top:8px}.included input{accent-color:var(--green)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.actions .wide{grid-column:1/-1}
+.note{font-size:12px;color:var(--muted);margin-top:12px}.pill{display:inline-block;border:1px solid #67542e;color:var(--gold2);padding:4px 8px;border-radius:30px;font-size:10px;letter-spacing:1px}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted);font-size:12px}footer strong{color:var(--gold2)}
+.history{display:flex;flex-direction:column;gap:8px}.history button{text-align:left;background:#111317;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.summary{position:static}.catalog{max-height:280px}}
+@media(max-width:520px){header{padding:14px}.tag{display:none}.grid2,.catalog{grid-template-columns:1fr}.panel{padding:15px}.item{grid-template-columns:1fr 105px 24px}.hero{padding-top:22px}.actions{grid-template-columns:1fr}.actions .wide{grid-column:auto}}
+@media print{body{background:#fff;color:#111}.no-print,header,.hero,.catalog-panel,.history-panel{display:none!important}.layout{display:block}.panel{background:#fff;color:#111;border:0;box-shadow:none;padding:0}.summary{position:static}.line{color:#444;border-color:#ddd}.line strong{color:#111}.total{color:#8b641d}.field input,.field textarea{border:0;color:#111;background:#fff;padding:2px}.field label{color:#555}.included{color:#245c3d}footer{color:#555}#printTitle{display:block!important}}
+#printTitle{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">SG</div><div><b>SERRALHERIA SG</b><small>METAL • PROJETOS • SOLUÇÕES</small></div></div>
+ <div class="tag">Precisão em cada detalhe</div>
+</header>
+<main>
+ <section class="hero">
+  <div><div class="eyebrow">Central profissional</div><h1>Orçamentos SG</h1><p>Monte propostas completas, organize materiais e serviços e envie o orçamento diretamente ao cliente.</p></div>
+  <span class="pill">PINTURA + INSTALAÇÃO NO ORÇAMENTO</span>
+ </section>
+ <div class="layout">
+  <div>
+   <section class="panel">
+    <h2>01 · Dados do cliente</h2>
+    <div class="grid2">
+     <div class="field"><label>Nome do cliente</label><input id="client" placeholder="Nome completo"></div>
+     <div class="field"><label>Telefone do cliente</label><input id="phone" placeholder="(21) 00000-0000"></div>
+     <div class="field"><label>Local da obra / endereço</label><input id="address" placeholder="Endereço do serviço"></div>
+     <div class="field"><label>Validade do orçamento</label><input id="validity" placeholder="Ex.: 10 dias"></div>
+    </div>
+   </section>
+   <section class="panel catalog-panel">
+    <h2>02 · Catálogo de materiais</h2><p class="note">Selecione os materiais utilizados. Não há campos de quantidade, unidade ou metragem.</p>
+    <input class="field search" id="materialSearch" placeholder="Pesquisar material...">
+    <div id="materials" class="catalog"></div>
+    <div class="field" style="margin-top:12px"><label>Adicionar material personalizado</label><div class="grid2"><input id="customMaterial" placeholder="Descreva o material"><button class="btn" onclick="addCustom('material')">Adicionar material</button></div></div>
+   </section>
+   <section class="panel catalog-panel">
+    <h2>03 · Catálogo de serviços</h2>
+    <input class="field search" id="serviceSearch" placeholder="Pesquisar serviço...">
+    <div id="services" class="catalog"></div>
+    <div class="field" style="margin-top:12px"><label>Adicionar serviço personalizado</label><div class="grid2"><input id="customService" placeholder="Descreva o serviço"><button class="btn" onclick="addCustom('service')">Adicionar serviço</button></div></div>
+   </section>
+   <section class="panel">
+    <h2>04 · Valores e acabamentos</h2>
+    <div id="selectedMaterials" class="selected"></div>
+    <div id="selectedServices" class="selected" style="margin-top:10px"></div>
+    <h3>Valores adicionais</h3>
+    <div class="grid2">
+     <div class="field"><label>Valor da pintura / acabamento (R$)</label><input id="painting" inputmode="decimal" placeholder="0,00"></div>
+     <div class="field"><label>Valor da instalação / montagem (R$)</label><input id="installation" inputmode="decimal" placeholder="0,00"></div>
+     <div class="field"><label>Outros adicionais (R$)</label><input id="extras" inputmode="decimal" placeholder="0,00"></div>
+     <div class="field"><label>Desconto (R$)</label><input id="discount" inputmode="decimal" placeholder="0,00"></div>
+    </div>
+    <div class="included"><input type="checkbox" id="paintingIncluded" checked><label for="paintingIncluded">Pintura/acabamento incluído nesta proposta</label></div>
+    <div class="included"><input type="checkbox" id="installationIncluded" checked><label for="installationIncluded">Instalação/montagem incluída nesta proposta</label></div>
+   </section>
+   <section class="panel">
+    <h2>05 · Condições e observações</h2>
+    <div class="grid2">
+     <div class="field"><label>Prazo estimado de execução</label><input id="deadline" placeholder="Ex.: A combinar"></div>
+     <div class="field"><label>Forma de pagamento</label><input id="payment" placeholder="Ex.: A combinar"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>Detalhes do projeto / observações</label><textarea id="notes" placeholder="Descreva acabamento, cor, modelo, medidas informadas pelo cliente ou condições específicas..."></textarea></div>
+   </section>
+   <section class="panel history-panel no-print">
+    <h2>Histórico neste dispositivo</h2><div id="history" class="history"><span class="note">Os orçamentos salvos aparecerão aqui.</span></div>
+   </section>
+  </div>
+  <aside>
+   <section class="panel summary">
+    <div id="printTitle"><h2>SERRALHERIA SG — ORÇAMENTO</h2></div>
+    <h2>Resumo do orçamento</h2>
+    <div class="line"><span>Materiais</span><strong id="materialsTotal">R$ 0,00</strong></div>
+    <div class="line"><span>Serviços / mão de obra</span><strong id="servicesTotal">R$ 0,00</strong></div>
+    <div class="line"><span>Pintura / acabamento</span><strong id="paintingTotal">R$ 0,00</strong></div>
+    <div class="line"><span>Instalação / montagem</span><strong id="installationTotal">R$ 0,00</strong></div>
+    <div class="line"><span>Outros adicionais</span><strong id="extrasTotal">R$ 0,00</strong></div>
+    <div class="line"><span>Desconto</span><strong id="discountTotal">− R$ 0,00</strong></div>
+    <p class="note">TOTAL DO ORÇAMENTO</p><div class="total" id="grandTotal">R$ 0,00</div>
+    <div class="included"><span>✓</span><span id="paintingStatus">Pintura incluída</span></div>
+    <div class="included"><span>✓</span><span id="installationStatus">Instalação incluída</span></div>
+    <p class="note">Os valores são definidos pela Serralheria SG. Nenhum preço de material ou serviço é presumido pelo sistema.</p>
+    <div class="actions no-print">
+     <button class="btn gold wide" onclick="saveQuote()">Salvar orçamento</button>
+     <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+     <button class="btn" onclick="newQuote()">Novo orçamento</button>
+     <button class="btn whatsapp wide" onclick="sendWhatsApp()">Enviar pelo WhatsApp</button>
+    </div>
+   </section>
+   <section class="panel">
+    <h2>Contato oficial</h2><strong style="color:var(--gold2)">+55 21 95951-3933</strong>
+    <p class="note">Rua Teixeira de Freitas, Taquara, Duque de Caxias – RJ</p>
+    <p class="note"><em>“Serralheria SG segue realizando sonhos.”</em></p>
+   </section>
+  </aside>
+ </div>
+</main>
+<footer><strong>SERRALHERIA SG</strong><br>Qualidade, confiança e soluções sob medida.</footer>
+<script>
+const materialList={
+"Aços e metais":["Aço carbono","Ferro","Aço inoxidável","Alumínio","Aço galvanizado","Metalão / tubo quadrado","Tubo retangular","Tubo redondo","Chapa lisa","Chapa xadrez","Chapa galvanizada","Perfil U","Perfil I / W","Perfil L / cantoneira","Barra chata","Barra redonda","Barra quadrada","Viga metálica","Perfil estrutural","Vergalhão","Arame"],
+"Telas e fechamentos":["Tela soldada","Tela moeda","Tela expandida","Tela ondulada","Alambrado","Gradil metálico","Chapa perfurada"],
+"Coberturas e painéis":["Policarbonato compacto","Policarbonato alveolar","Telha metálica","Telha galvanizada","Telha termoacústica / sanduíche","Painel isotérmico","Cumeeira metálica"],
+"Fixação e ferragens":["Parafusos","Porcas e arruelas","Chumbadores","Buchas","Dobradiças","Fechaduras","Trincos","Ferrolhos","Puxadores","Roldanas","Trilhos","Guias","Cremalheiras","Suportes e chapas de fixação"],
+"Portões e automação":["Motor para portão","Central de comando","Controle remoto","Fotocélula"," cremalheira para motor","Kit de automatização"],
+"Solda e acabamento":["Eletrodos","Arame MIG","Disco de corte","Disco de desbaste","Disco flap","Gás para solda","Primer anticorrosivo","Fundo preparador","Tinta esmalte","Tinta automotiva","Thinner / solvente","Lixas","Massa para acabamento"]
+};
+const serviceList={
+"Portões e acessos":["Portão de correr","Portão basculante","Portão pivotante","Portão social","Portão articulado","Portão automático","Fabricação de portão sob medida","Manutenção de portão","Reparo de portão","Automatização de portão"],
+"Grades, portas e janelas":["Grades de proteção","Gradil metálico","Janela de ferro","Janela de alumínio","Porta de ferro","Porta de aço","Porta de enrolar","Fechamento metálico","Divisória metálica"],
+"Estruturas metálicas":["Estrutura metálica sob medida","Mezanino metálico","Galpão metálico","Vigas e reforços estruturais","Suportes metálicos","Bases e estruturas para equipamentos","Estrutura para fachada"],
+"Escadas e proteção":["Escada metálica","Escada marinheiro","Corrimão","Guarda-corpo"," parapeito metálico","Rampa metálica"],
+"Coberturas e telhados":["Cobertura metálica","Estrutura para telhado","Telhado metálico","Cobertura de policarbonato","Pergolado metálico","Estrutura para toldo","Calhas","Rufos","Cumeeiras"],
+"Cercamentos e áreas externas":["Cerca metálica","Alambrado","Fechamento de terreno","Gradil para área externa","Porta de correr para área externa"],
+"Serviços técnicos":["Soldagem","Corte de peças metálicas","Furação e preparação","Dobra e conformação","Montagem no local","Instalação","Pintura e acabamento","Tratamento anticorrosivo","Reforço estrutural","Reforma de estrutura","Manutenção preventiva","Reparos em geral","Projeto e fabricação sob medida"]
+};
+let chosenMaterials=[],chosenServices=[];
+const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const val=id=>{let s=(document.getElementById(id)?.value||"").trim().replace(/\./g,'').replace(',','.');let n=Number(s);return Number.isFinite(n)?n:0};
+function renderCatalog(source,target,type,filter=""){
+ const root=document.getElementById(target);root.innerHTML="";
+ Object.entries(source).forEach(([group,items])=>{const filtered=items.filter(x=>x.toLowerCase().includes(filter.toLowerCase())||group.toLowerCase().includes(filter.toLowerCase()));if(!filtered.length)return;
+ const wrap=document.createElement("div");wrap.style.gridColumn="1/-1";wrap.innerHTML=`<h3>${group}</h3>`;root.appendChild(wrap);
+ filtered.forEach(item=>{const key=type==="material"?chosenMaterials:chosenServices;const label=document.createElement("label");label.className="choice";label.innerHTML=`<input type="checkbox" ${key.some(x=>x.name===item)?"checked":""}><span>${item}</span>`;label.querySelector("input").addEventListener("change",e=>{if(e.target.checked){key.push({name:item,price:0})}else{const i=key.findIndex(x=>x.name===item);if(i>=0)key.splice(i,1)}renderSelected();calc()});root.appendChild(label)})});
+}
+function renderSelected(){
+ [["selectedMaterials",chosenMaterials,"Material"],["selectedServices",chosenServices,"Serviço"]].forEach(([id,arr,label])=>{
+ const root=document.getElementById(id);root.innerHTML=arr.length?`<h3>${label==="Material"?"Materiais selecionados":"Serviços selecionados"}</h3>`:"";
+ arr.forEach((x,i)=>{const row=document.createElement("div");row.className="item";row.innerHTML=`<span>${x.name}</span><input aria-label="Preço em reais" inputmode="decimal" placeholder="Preço R$" value="${x.price?String(x.price).replace('.',','):''}"><button class="remove" title="Remover">×</button>`;row.querySelector("input").addEventListener("input",e=>{x.price=Number(e.target.value.replace(/\./g,'').replace(',','.'))||0;calc()});row.querySelector("button").onclick=()=>{arr.splice(i,1);renderSelected();renderAllCatalogs();calc()};root.appendChild(row)})
+ });
+}
+function renderAllCatalogs(){renderCatalog(materialList,"materials","material",document.getElementById("materialSearch").value);renderCatalog(serviceList,"services","service",document.getElementById("serviceSearch").value)}
+function addCustom(type){const isM=type==="material",input=document.getElementById(isM?"customMaterial":"customService"),name=input.value.trim();if(!name)return;(isM?chosenMaterials:chosenServices).push({name,price:0});input.value="";renderSelected();renderAllCatalogs();calc()}
+function calc(){
+ const m=chosenMaterials.reduce((a,x)=>a+x.price,0),s=chosenServices.reduce((a,x)=>a+x.price,0),p=val("painting"),ins=val("installation"),e=val("extras"),d=val("discount"),total=Math.max(0,m+s+p+ins+e-d);
+ [["materialsTotal",m],["servicesTotal",s],["paintingTotal",p],["installationTotal",ins],["extrasTotal",e]].forEach(([id,n])=>document.getElementById(id).textContent=brl(n));
+ document.getElementById("discountTotal").textContent="− "+brl(d);document.getElementById("grandTotal").textContent=brl(total);
+ document.getElementById("paintingStatus").textContent=document.getElementById("paintingIncluded").checked?"Pintura incluída":"Pintura não incluída";
+ document.getElementById("installationStatus").textContent=document.getElementById("installationIncluded").checked?"Instalação incluída":"Instalação não incluída";
+ return {m,s,p,ins,e,d,total};
+}
+function payload(){return {client:client.value,phone:phone.value,address:address.value,validity:validity.value,materials:chosenMaterials,services:chosenServices,painting:val("painting"),installation:val("installation"),extras:val("extras"),discount:val("discount"),paintingIncluded:paintingIncluded.checked,installationIncluded:installationIncluded.checked,deadline:deadline.value,payment:payment.value,notes:notes.value,date:new Date().toLocaleDateString("pt-BR"),totals:calc()}}
+function summaryText(q){let out=["SERRALHERIA SG — ORÇAMENTO",`Cliente: ${q.client||"Não informado"}`,`Contato: ${q.phone||"Não informado"}`,`Local: ${q.address||"Não informado"}`,"","MATERIAIS:",...(q.materials.length?q.materials.map(x=>`• ${x.name}: ${brl(x.price)}`):["• Não informado"]),"","SERVIÇOS:",...(q.services.length?q.services.map(x=>`• ${x.name}: ${brl(x.price)}`):["• Não informado"]),"",`Pintura/acabamento: ${brl(q.painting)} — ${q.paintingIncluded?"incluída":"não incluída"}`,`Instalação/montagem: ${brl(q.installation)} — ${q.installationIncluded?"incluída":"não incluída"}`,`Outros adicionais: ${brl(q.extras)}`,`Desconto: ${brl(q.discount)}`,`TOTAL: ${brl(q.totals.total)}`,`Prazo: ${q.deadline||"A combinar"}`,`Pagamento: ${q.payment||"A combinar"}`,`Validade: ${q.validity||"A combinar"}`,`Observações: ${q.notes||"—"}`,"","Serralheria SG segue realizando sonhos.","WhatsApp: +55 21 95951-3933","Rua Teixeira de Freitas, Taquara, Duque de Caxias – RJ"];return out.join("\n")}
+function sendWhatsApp(){const q=payload();const url="https://wa.me/5521959513933?text="+encodeURIComponent(summaryText(q));window.open(url,"_blank")}
+function saveQuote(){const q=payload();q.id=Date.now();let list=JSON.parse(localStorage.getItem("sg_quotes")||"[]");list.unshift(q);localStorage.setItem("sg_quotes",JSON.stringify(list.slice(0,30)));renderHistory();alert("Orçamento salvo neste dispositivo.")}
+function renderHistory(){const root=document.getElementById("history"),list=JSON.parse(localStorage.getItem("sg_quotes")||"[]");root.innerHTML=list.length?"":'<span class="note">Nenhum orçamento salvo.</span>';list.forEach(q=>{const b=document.createElement("button");b.textContent=`${q.client||"Cliente não informado"} · ${brl(q.totals.total)} · ${new Date(q.id).toLocaleDateString("pt-BR")}`;b.onclick=()=>loadQuote(q);root.appendChild(b)})}
+function loadQuote(q){["client","phone","address","validity","painting","installation","extras","discount","deadline","payment","notes"].forEach(k=>{document.getElementById(k).value=q[k]??""});paintingIncluded.checked=q.paintingIncluded;installationIncluded.checked=q.installationIncluded;chosenMaterials=q.materials||[];chosenServices=q.services||[];renderSelected();renderAllCatalogs();calc();window.scrollTo({top:0,behavior:"smooth"})}
+function newQuote(){if(!confirm("Começar um novo orçamento? Salve o atual antes, se necessário."))return;document.querySelectorAll("main input:not([type=checkbox]),main textarea").forEach(x=>x.value="");paintingIncluded.checked=installationIncluded.checked=true;chosenMaterials=[];chosenServices=[];renderSelected();renderAllCatalogs();calc()}
+document.querySelectorAll("#painting,#installation,#extras,#discount,#paintingIncluded,#installationIncluded").forEach(x=>x.addEventListener("input",calc));
+document.getElementById("materialSearch").addEventListener("input",renderAllCatalogs);document.getElementById("serviceSearch").addEventListener("input",renderAllCatalogs);
+renderAllCatalogs();renderSelected();renderHistory();calc();
+</script>
+</body></html>
